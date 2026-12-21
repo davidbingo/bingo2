@@ -45,7 +45,7 @@ body.solo .slide .card{width:min(100%,440px,calc(100dvh - 270px));min-width:220p
 </style>
 <header class="top"><div class="wrap">
   <div class="logo" aria-label="Bingó"><span class="LB">B</span><span class="LI">I</span><span class="LN">N</span><span class="LG">G</span><span class="LO">O</span></div>
-  <nav class="tabs hide" id="tabs"><a href="#stjorn" data-v="stjorn">Stjórnborð</a><a href="#syning" data-v="syning">Sýning</a></nav>
+  <nav class="tabs hide" id="tabs"><a href="#stjorn" data-v="stjorn">Stjórnborð</a><a href="#syning" data-v="syning">Sýning</a><a href="#umsjon" data-v="umsjon" id="tabU" class="hide">Umsjón</a></nav>
   <div class="sync" id="sync"><i></i><span>Tengist…</span></div>
   <button class="lnk hide" id="signOut">Skrá út</button>
 </div></header>
@@ -67,17 +67,7 @@ body.solo .slide .card{width:min(100%,440px,calc(100dvh - 270px));min-width:220p
 .ent{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-radius:16px;padding:10px 14px;background:color-mix(in srgb,var(--G) 14%,transparent);font-weight:600}
 .ent.exp{background:color-mix(in srgb,var(--I) 14%,transparent)}.ent .btn{min-height:38px;padding:6px 14px;font-size:14px}
 </style>
-<main id="viewG" class="hide"><div class="login"><div class="box" style="max-width:820px">
-  <h2>Aðgangur</h2>
-  <p class="mut" style="margin:0" id="gTxt"></p>
-  <div class="tiers">
-    <div class="tier"><strong>Prufa</strong><span class="pr">Frítt</span><span>Allt að 5 spilarar</span><span>Allt að 2 spjöld á spilara</span><span>Gildir í 2 klst</span><button class="btn pri" id="gTrial">Byrja prufu</button></div>
-    <div class="tier"><strong>20 manna</strong><span class="pr">1.000 kr</span><span>Allt að 20 spilarar</span><span>Allt að 3 spjöld á spilara</span><span>Gildir í 3 sólarhringa</span></div>
-    <div class="tier"><strong>100 manna</strong><span class="pr">4.500 kr</span><span>Allt að 100 spilarar</span><span>Allt að 5 spjöld á spilara</span><span>Gildir í 3 sólarhringa</span></div>
-  </div>
-  <p style="margin:0" id="gBuy"></p>
-  <p class="mut" style="margin:0" id="gMsg"></p>
-</div></div></main>
+<main id="viewG" class="hide"><div class="login"><div class="box"><h2>Augnablik</h2><p class="mut" style="margin:0" id="gTxt">Sæki aðganginn þinn…</p></div></div></main>
 
 <style>
 .ball{--c:var(--B);width:var(--s,64px);height:var(--s,64px);border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 34%),radial-gradient(circle at 50% 60%,var(--c),color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:0 calc(var(--s,64px)*.06) calc(var(--s,64px)*.14) rgba(0,0,0,.22)}
@@ -225,7 +215,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 </style>
 <main id="viewA" class="hide">
 <section class="band"><div class="wrap" style="display:grid;gap:clamp(20px,3vw,40px)">
-  <div class="ent hide" id="ent"><span id="entTxt"></span><button class="btn" id="entTrial" type="button">Byrja nýja prufu</button><span id="entMsg" class="mut"></span></div>
+  <div class="ent hide" id="ent"><span id="entTxt"></span><span id="entMsg" class="mut"></span></div>
   <div class="ctl" id="ctl">
     <div id="cBall"></div>
     <div class="cinfo"><strong id="cCnt"></strong><span class="mut" id="cPat"></span><div class="cprev" id="cPrev"></div></div>
@@ -288,17 +278,6 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
     <div class="board" id="board"></div>
   </div>
 
-  <div class="panel hide" id="grPanel">
-    <div class="sub"><h2>Aðgangur kaupenda</h2><span class="mut">Aðeins þú sem eigandi sérð þetta</span></div>
-    <p class="mut" style="margin:0">Þegar einhver hefur greitt, skráirðu Google-netfangið hans hér. Aðgangurinn opnast um leið og hann skráir sig inn.</p>
-    <form class="row" id="grForm"><input class="inp" id="grEmail" type="email" placeholder="netfang@gmail.com" autocomplete="off" aria-label="Netfang kaupanda">
-      <select class="inp" id="grTier" style="flex:0 1 auto" aria-label="Flokkur"><option value="litid">20 manna (3 spjöld)</option><option value="stort">100 manna (5 spjöld)</option></select>
-      <select class="inp" id="grDays" style="flex:0 1 auto" aria-label="Gildistími"><option value="3">3 sólarhringar</option><option value="1">1 sólarhringur</option><option value="7">7 sólarhringar</option><option value="30">30 sólarhringar</option></select>
-      <button class="btn pri">Veita aðgang</button></form>
-    <div id="grMsg" class="mut" style="font-size:14px"></div>
-    <div style="max-height:360px;overflow:auto"><table><thead><tr><th>Netfang</th><th>Flokkur</th><th>Gildir til</th><th></th></tr></thead><tbody id="grBody"></tbody></table></div>
-  </div>
-
   <div class="panel">
     <div class="sub"><h2>Skoða spjald</h2><span class="mut">Til að staðfesta vinning</span></div>
     <form class="row" id="chkForm" style="max-width:420px"><input class="inp" id="chkInp" inputmode="numeric" placeholder="Spjald nr." aria-label="Spjald númer"><button class="btn pri">Skoða</button></form>
@@ -329,6 +308,29 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .reg{max-width:460px;margin:0 auto;padding:28px 18px;display:grid;gap:16px}.reg .inp{font-size:20px;min-height:56px}.reg .seg button{width:56px;height:56px;font-size:22px}.reg .pri{min-height:60px;font-size:20px}
 .empty{text-align:center;padding:30px 16px;display:grid;gap:8px;justify-items:center}
 </style>
+<main id="viewU" class="hide">
+<section class="band"><div class="wrap" style="display:grid;gap:clamp(20px,3vw,40px)">
+  <div><h2 style="font-size:clamp(28px,4vw,40px)">Umsjón</h2><p class="mut" style="margin:6px 0 0">Aðeins þú sem eigandi sérð þessa síðu.</p></div>
+  <div class="kpis" id="uKpis"></div>
+  <div class="panel" id="grPanel">
+    <div class="sub"><h2>Aðgangur kaupenda</h2></div>
+    <p class="mut" style="margin:0">Þegar einhver hefur greitt, skráirðu Google-netfangið hans hér. Aðgangurinn opnast um leið og hann skráir sig inn.</p>
+    <form class="row" id="grForm"><input class="inp" id="grEmail" type="email" placeholder="netfang@gmail.com" autocomplete="off" aria-label="Netfang kaupanda">
+      <select class="inp" id="grTier" style="flex:0 1 auto" aria-label="Flokkur"><option value="litid">20 manna (3 spjöld)</option><option value="stort">100 manna (5 spjöld)</option></select>
+      <select class="inp" id="grDays" style="flex:0 1 auto" aria-label="Gildistími"><option value="3">3 sólarhringar</option><option value="1">1 sólarhringur</option><option value="7">7 sólarhringar</option><option value="30">30 sólarhringar</option></select>
+      <button class="btn pri">Veita aðgang</button></form>
+    <div id="grMsg" class="mut" style="font-size:14px"></div>
+    <div style="max-height:360px;overflow:auto"><table><thead><tr><th>Netfang</th><th>Flokkur</th><th>Gildir til</th><th></th></tr></thead><tbody id="grBody"></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="sub"><h2>Notendur</h2><span class="mut" id="uCount"></span></div>
+    <p class="mut" style="margin:0">Allir sem hafa skráð sig inn sem stjórnendur, nýjasta innskráning efst. Spilarar skrá sig ekki inn og birtast því ekki hér.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Notandi</th><th>Flokkur</th><th>Fyrst</th><th>Síðast</th><th class="n">Spilarar</th><th class="n">Tölur</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
+  </div>
+</div></section>
+</main>
+
 <main id="viewP" class="hide">
   <div class="pbar" id="pbar"></div>
   <form class="reg hide" id="pReg">
@@ -2701,8 +2703,9 @@ const arr=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
 const DEF={round:1,pattern:'lina',custom:[],drawn:[],opts:{last:false,hint:false,auto:false,bingo:false,bshow:'none',reveal:true,wheel:false,max:3,open:true},wheel:null};
 const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 let S=structuredClone(DEF),A={players:[]},NEXT=1,KODI='',GID='',LIM=null,COUNT=0,GRANTS=[],ME='';
-const TIERS={prufa:{n:'Prufa',players:5,cards:2,ms:2*3600e3},litid:{n:'20 manna',players:20,cards:3,ms:72*3600e3},stort:{n:'100 manna',players:100,cards:5,ms:72*3600e3}};
-const OWNER_LIM={plan:'eigandi',players:999,cards:5,until:4102444800000};
+const TIERS={fritt:{n:'Frítt',players:5,cards:2},litid:{n:'20 manna',players:20,cards:3,ms:72*3600e3},stort:{n:'100 manna',players:100,cards:5,ms:72*3600e3}};
+const OWNER_LIM={plan:'eigandi',players:999,cards:5,until:4102444800000},FREE_LIM={plan:'fritt',players:5,cards:2,until:4102444800000};
+let MYGRANT=null,grantLoaded=false,USERS=[],GAMES={};
 const ekey=e=>String(e||'').trim().toLowerCase().replace(/\./g,',');
 const gref=p=>dbr.ref('games/'+GID+(p?'/'+p:''));
 const active=()=>!FB||!!(LIM&&LIM.until>Date.now());
@@ -2736,17 +2739,23 @@ let limLoaded=false;
 async function addPlayer(pid,rec){for(let i=0;i<4;i++){const [cs,ms]=await Promise.all([gref('count').once('value'),gref('limits/players').once('value')]);const c=+cs.val()||0,mx=+ms.val()||0;
  if(c+1>mx)throw new Error('limit');try{await gref().update({['players/'+pid]:rec,count:c+1});return}catch(e){if(i===3)throw e;await new Promise(r=>setTimeout(r,300+Math.random()*600))}}}
 function tierName(p){return p==='eigandi'?'Eigandi':(TIERS[p]||{}).n||p}
-function renderEnt(){const el=$('#ent');if(!FB||!LIM||isOwner){el.classList.add('hide');$('#slotNote').textContent='';return}el.classList.remove('hide');
- const left=LIM.until-Date.now(),ok=left>0;el.classList.toggle('exp',!ok);
- $('#entTxt').textContent=ok?`${tierName(LIM.plan)} · ${fmtLeft(left)} eftir (til ${fmtDate(LIM.until)}) · allt að ${LIM.players} spilarar, ${LIM.cards} spjöld`:`Aðgangurinn rann út ${fmtDate(LIM.until)}.${S.drawn.length?' Þú getur klárað leikinn sem er í gangi.':''} Til að kaupa: davidscheving@gmail.com`;
- $('#entTrial').classList.toggle('hide',ok&&LIM.plan!=='prufa'||ok);
- $('#startNew').disabled=!ok;
+function renderEnt(){const el=$('#ent');if(!FB||!LIM||isOwner){el.classList.add('hide');$('#slotNote').textContent='';return}el.classList.remove('hide');el.classList.remove('exp');
+ if(LIM.plan==='fritt')$('#entTxt').textContent='Frítt: allt að 5 spilarar og 2 spjöld á spilara. Þarftu fleiri spilara eða spjöld? Sendu póst á davidscheving@gmail.com.';
+ else $('#entTxt').textContent=`${tierName(LIM.plan)} · ${fmtLeft(LIM.until-Date.now())} eftir (til ${fmtDate(LIM.until)}) · allt að ${LIM.players} spilarar, ${LIM.cards} spjöld á spilara. Eftir það gildir frír aðgangur.`;
+ $('#startNew').disabled=false;
  $('#slotNote').textContent=`Að fjarlægja spilara losar ekki pláss. „Nýtt kvöld“ hreinsar öll ${LIM.players} plássin.`}
-function renderGrants(){$('#grPanel').classList.toggle('hide',!(FB&&isOwner));if(!(FB&&isOwner))return;const now=Date.now();
+function ensureLim(){if(!FB||isOwner||!GID||!limLoaded||!grantLoaded)return;const now=Date.now();
+ if(MYGRANT&&MYGRANT.until>now){if(!LIM||LIM.until!==MYGRANT.until||LIM.plan!==MYGRANT.plan||LIM.players!==MYGRANT.players)gref('limits').set({plan:MYGRANT.plan,players:MYGRANT.players,cards:MYGRANT.cards,until:MYGRANT.until}).catch(err);return}
+ if(!LIM||LIM.plan!=='fritt')gref('limits').set(FREE_LIM).catch(err)}
+function renderGrants(){if(!(FB&&isOwner))return;const now=Date.now();
  $('#grBody').innerHTML=GRANTS.length?GRANTS.map(g=>`<tr><td>${esc(g.email)}</td><td>${esc(tierName(g.plan))}</td><td style="color:${g.until>now?'inherit':'var(--I)'}">${esc(fmtDate(g.until))}${g.until>now?'':' (útrunninn)'}</td><td class="n"><button class="x" data-gr="${esc(g.k)}" aria-label="Eyða ${esc(g.email)}">×</button></td></tr>`).join(''):'<tr><td colspan="4" class="mut">Enginn aðgangur skráður.</td></tr>'}
-function renderAccess(){const sign=$('#gTxt');sign.textContent=!limLoaded?'Sæki aðgang…':`Þú ert skráð(ur) inn sem ${ME}. Byrjaðu á ókeypis prufu, eða keyptu aðgang fyrir stærri hóp.`;
- $('#gBuy').textContent=`Til að kaupa: sendu póst á davidscheving@gmail.com og taktu fram netfangið ${ME} og hvorn flokkinn þú vilt.`;$('#gTrial').disabled=!limLoaded}
-async function startTrial(msgEl){try{await gref('limits').set({plan:'prufa',players:5,cards:2,until:Date.now()+TIERS.prufa.ms});if(S.opts.max>2){S.opts.max=2}msgEl.textContent=''}catch(e){msgEl.textContent='Tókst ekki að byrja prufu ('+(e.code||e.message)+').'}}
+function renderAccess(){$('#gTxt').textContent='Sæki aðganginn þinn…'}
+function renderUmsjon(){renderGrants();const now=Date.now(),gl=USERS.map(u=>{const g=GAMES[u.uid]||{},L=cleanLim(g.limits),st=g.state||{};return {...u,L,count:+g.count||0,drawn:arr(st.drawn).length}});
+ const act=gl.filter(u=>now-u.last<864e5).length,paid=gl.filter(u=>u.L&&u.L.plan!=='fritt'&&u.L.plan!=='eigandi'&&u.L.until>now).length,pl=gl.reduce((s,u)=>s+u.count,0);
+ $('#uKpis').innerHTML=[['Notendur',gl.length],['Virkir síðasta sólarhring',act],['Með greiddan aðgang',paid],['Spilarar skráðir',pl]].map(([a,b])=>`<div class="kpi"><span>${a}</span><strong>${b}</strong></div>`).join('');
+ $('#uCount').textContent=gl.length+' alls';
+ $('#uBody').innerHTML=gl.length?gl.map(u=>`<tr><td><strong>${esc(u.name||u.email)}</strong><br><span class="mut" style="font-size:13px">${esc(u.email)}</span></td><td>${u.L?esc(tierName(u.L.plan))+(u.L.plan!=='fritt'&&u.L.plan!=='eigandi'?`<br><span class="mut" style="font-size:13px">til ${esc(fmtDate(u.L.until))}</span>`:''):'–'}</td><td>${u.first?esc(fmtDate(u.first)):'–'}</td><td>${u.last?esc(fmtDate(u.last)):'–'}</td><td class="n">${u.count}${u.L?' / '+u.L.players:''}</td><td class="n">${u.drawn}</td><td class="n"><button class="btn" style="min-height:36px;padding:4px 12px;font-size:13px" data-gu="${esc(u.email)}">Veita aðgang</button></td></tr>`).join(''):'<tr><td colspan="7" class="mut">Enginn hefur skráð sig inn enn.</td></tr>'}
+const uidByEmail=e=>(USERS.find(u=>u.email===e)||{}).uid;
 
 /* ---------- shared bits ---------- */
 function ballHTML(n,cls='',nol=false){if(!n)return `<div class="ball empty ${cls}"><b>–</b></div>`;const L=letter(n);return `<div class="ball ${cls}" style="--c:var(--${L})"><b>${nol?'':`<small>${L}</small>`}${n}</b></div>`}
@@ -2880,15 +2889,15 @@ function renderFive(){$('#five').innerHTML=rng(5).map(i=>`<input class="inp" inp
 /* ---------- views ---------- */
 let V='spjold';
 function view(){const h=location.hash.slice(1),solo=h.startsWith('spilari');
- if(solo)V='spjold';else if(FB&&!isAdmin)V='login';else if(FB&&!LIM)V='adgangur';else V=['stjorn','syning'].includes(h)?h:'stjorn';
- $('#tabs').classList.toggle('hide',!(isAdmin&&LIM&&!solo));$('#signOut').classList.toggle('hide',!(FB&&ME&&!solo));
+ if(solo)V='spjold';else if(FB&&!isAdmin)V='login';else if(FB&&!LIM)V='adgangur';else V=['stjorn','syning'].includes(h)||(h==='umsjon'&&isOwner)?h:'stjorn';
+ $('#tabs').classList.toggle('hide',!(isAdmin&&LIM&&!solo));$('#tabU').classList.toggle('hide',!(FB&&isOwner));$('#signOut').classList.toggle('hide',!(FB&&ME&&!solo));
  document.body.classList.toggle('show',V==='syning');document.body.classList.toggle('solo',solo||(V==='spjold'&&FB));
- for(const [id,v] of [['#viewA','stjorn'],['#viewS','syning'],['#viewP','spjold'],['#viewL','login'],['#viewG','adgangur']])$(id).classList.toggle('hide',V!==v);
+ for(const [id,v] of [['#viewA','stjorn'],['#viewS','syning'],['#viewP','spjold'],['#viewL','login'],['#viewG','adgangur'],['#viewU','umsjon']])$(id).classList.toggle('hide',V!==v);
  if(V!=='syning')$('#ovCard').classList.add('hide');
  document.querySelectorAll('#tabs a').forEach(a=>a.dataset.v===V?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()}
 function setTop(){const h=$('.top');document.documentElement.style.setProperty('--toph',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')}
 window.addEventListener('resize',setTop);
-function render(){setTop();if(V==='stjorn')renderAdmin();else if(V==='syning'){renderShow();if(!$('#ovCard').classList.contains('hide'))showCard()}else if(V==='spjold')renderPlayer();else if(V==='adgangur')renderAccess();else renderLogin()}
+function render(){setTop();if(V==='stjorn')renderAdmin();else if(V==='syning'){renderShow();if(!$('#ovCard').classList.contains('hide'))showCard()}else if(V==='spjold')renderPlayer();else if(V==='adgangur')renderAccess();else if(V==='umsjon')renderUmsjon();else renderLogin()}
 function renderLogin(){}
 
 /* ---------- events ---------- */
@@ -2929,12 +2938,12 @@ $('#clrBtn').onclick=()=>confirmBox('Nýtt kvöld?','Allir spilarar eru fjarlæg
  if(FB){msg.textContent='Hreinsa…';(async()=>{try{await gref('players').remove();await gref('count').set(0);await gref('next').set({n:1,k:''});KODI=newCode();await gref('kodi').set(KODI);msg.textContent='Allir spilarar hreinsaðir og nýr QR-kóði búinn til.'}catch(e){console.error(e);msg.textContent='Tókst ekki að hreinsa ('+(e.code||e.message)+').'}render()})()}
  else{A.players=[];NEXT=1;saveLocalA();msg.textContent='Allir spilarar hreinsaðir.'}render()});
 $('#newKodi').onclick=()=>confirmBox('Nýr leikkóði?','Gamli kóðinn og QR-kóðinn hætta að virka. Þeir sem þegar eru skráðir halda spjöldunum sínum.',()=>{KODI=newCode();gref('kodi').set(KODI).catch(err);qrMade='';render()});
-$('#gTrial').onclick=()=>startTrial($('#gMsg'));$('#entTrial').onclick=()=>startTrial($('#entMsg'));
 $('#grForm').onsubmit=async e=>{e.preventDefault();const m=$('#grMsg'),em=$('#grEmail').value.trim().toLowerCase(),tk=$('#grTier').value,T=TIERS[tk],days=+$('#grDays').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Sláðu inn gilt netfang.';return}
- const until=Date.now()+days*864e5;try{await dbr.ref('grants/'+ekey(em)).set({email:em,plan:tk,players:T.players,cards:T.cards,until});m.textContent=`${em} fékk ${T.n} aðgang til ${fmtDate(until)}.`;$('#grEmail').value=''}catch(x){m.textContent='Tókst ekki ('+(x.code||x.message)+').'}};
-$('#grBody').onclick=e=>{const b=e.target.closest('[data-gr]');if(!b)return;const k=b.dataset.gr;confirmBox('Eyða aðgangi?','Skráningunni er eytt. Leikur sem kaupandinn hefur þegar opnað gildir þó til loka tímans.',()=>dbr.ref('grants/'+k).remove().catch(err))};
-setInterval(()=>{if(['stjorn','adgangur'].includes(V))render()},30000);
+ const until=Date.now()+days*864e5;try{const g={plan:tk,players:T.players,cards:T.cards,until};await dbr.ref('grants/'+ekey(em)).set({email:em,...g});const u=uidByEmail(em);if(u)await dbr.ref('games/'+u+'/limits').set(g);m.textContent=`${em} fékk ${T.n} aðgang til ${fmtDate(until)}.`+(u?'':' Hann opnast þegar viðkomandi skráir sig inn.');$('#grEmail').value=''}catch(x){m.textContent='Tókst ekki ('+(x.code||x.message)+').'}};
+$('#grBody').onclick=e=>{const b=e.target.closest('[data-gr]');if(!b)return;const k=b.dataset.gr;const g=GRANTS.find(x=>x.k===k)||{};confirmBox('Eyða aðgangi?',`${g.email||''} fer strax á frían aðgang (5 spilarar, 2 spjöld á spilara). Spilarar sem þegar eru skráðir halda spjöldunum sínum.`,async()=>{try{await dbr.ref('grants/'+k).remove();const u=uidByEmail(g.email);if(u)await dbr.ref('games/'+u+'/limits').set(FREE_LIM);$('#grMsg').textContent=(g.email||'')+' er nú á fríum aðgangi.'}catch(x){$('#grMsg').textContent='Tókst ekki ('+(x.code||x.message)+').'}})};
+$('#uBody').onclick=e=>{const b=e.target.closest('[data-gu]');if(!b)return;$('#grEmail').value=b.dataset.gu;$('#grPanel').scrollIntoView({block:'start'});$('#grEmail').focus()};
+setInterval(()=>{ensureLim();if(['stjorn','umsjon'].includes(V))render()},30000);
 $('#chkForm').onsubmit=e=>{e.preventDefault();renderChk()};
 $('#track').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=+b.dataset.c,i=+b.dataset.i,g=grid(id);if(g[i]===0)return;const m=new Set(P.marks[id]||[]);
  if(S.opts.auto&&S.drawn.includes(g[i])&&!m.has(i))return;m.has(i)?m.delete(i):m.add(i);P.marks[id]=[...m];savP();renderPlayer()};
@@ -2966,19 +2975,21 @@ async function wire(){if(!FB||!auth)return;const u=auth.currentUser,hi=hashInfo(
  const em=u&&!u.isAnonymous&&u.emailVerified&&u.email?u.email.toLowerCase():'';ME=em;
  isOwner=!!em&&em===CONFIG.adminEmail.toLowerCase();
  const ng=solo?(hi?hi.gid:''):(em?u.uid:'');
- if(ng!==GID){for(const k of ['game','players','next','kodi','count','limits','grant','me'])unsub(k);GID=ng;S=structuredClone(DEF);A.players=[];LIM=null;limLoaded=false;COUNT=0;KODI='';me=null;meLoaded=false}
+ if(ng!==GID){for(const k of ['game','players','next','kodi','count','limits','grant','me'])unsub(k);GID=ng;MYGRANT=null;grantLoaded=false;wire.logged=null;S=structuredClone(DEF);A.players=[];LIM=null;limLoaded=false;COUNT=0;KODI='';me=null;meLoaded=false}
  if(solo&&!u){try{await auth.signInAnonymously()}catch(e){$('#regMsg').textContent='Tenging mistókst ('+(e.code||'')+'). Endurhlaðið síðuna.'}return}
  uid=u?u.uid:null;isAdmin=!solo&&!!em;
+ if(em&&!solo&&!wire.logged){wire.logged=uid;dbr.ref('users/'+uid).update({email:em,name:(u.displayName||'').slice(0,60),last:firebase.database.ServerValue.TIMESTAMP}).catch(e=>console.error(e));dbr.ref('users/'+uid+'/first').transaction(v=>v||Date.now()).catch(e=>console.error(e))}
  if(GID){sub('game',gref('state'),s=>{S=cleanS(s.val());if(!s.exists()&&isAdmin&&active())saveS();render()});
   sub('count',gref('count'),s=>{COUNT=+s.val()||0;render()})}
  if(isAdmin&&GID){
-  sub('limits',gref('limits'),s=>{LIM=cleanLim(s.val());limLoaded=true;if(isOwner&&(!LIM||LIM.until<OWNER_LIM.until||LIM.players<OWNER_LIM.players))gref('limits').set(OWNER_LIM).catch(err);view()});
-  if(!isOwner){const myG=GID;sub('grant',dbr.ref('grants/'+ekey(em)),s=>{if(GID!==myG)return;const g=cleanLim(s.val());if(g&&g.until>Date.now()&&(!LIM||LIM.until!==g.until||LIM.plan!==g.plan))gref('limits').set({plan:g.plan,players:g.players,cards:g.cards,until:g.until}).catch(err)});}
+  sub('limits',gref('limits'),s=>{LIM=cleanLim(s.val());limLoaded=true;if(isOwner&&(!LIM||LIM.until<OWNER_LIM.until||LIM.players<OWNER_LIM.players))gref('limits').set(OWNER_LIM).catch(err);ensureLim();view()});
+  if(!isOwner){const myG=GID;sub('grant',dbr.ref('grants/'+ekey(em)),s=>{if(GID!==myG)return;MYGRANT=cleanLim(s.val());grantLoaded=true;ensureLim()},)}
   sub('players',gref('players'),s=>{const v=s.val()||{};A.players=Object.entries(v).map(([id,p])=>cleanP(id,p)).filter(Boolean).sort((a,b)=>a.t-b.t);render()});
   sub('next',gref('next'),s=>{const v=s.val();NEXT=(v&&v.n)||1;render()});
   sub('kodi',gref('kodi'),s=>{const v=s.val();if(typeof v==='string'&&/^[0-9]{5}$/.test(v)){KODI=v}else if(LIM){KODI=newCode();gref('kodi').set(KODI).catch(err)}qrMade='';render()});
+  if(isOwner){sub('users',dbr.ref('users'),s=>{const v=s.val()||{};USERS=Object.entries(v).map(([uid,x])=>({uid,email:String(x.email||''),name:String(x.name||'').slice(0,60),first:+x.first||0,last:+x.last||0})).sort((a,b)=>b.last-a.last);render()});sub('allgames',dbr.ref('games'),s=>{GAMES=s.val()||{};if(V==='umsjon')render()})}
   if(isOwner)sub('grants',dbr.ref('grants'),s=>{const v=s.val()||{};GRANTS=Object.entries(v).map(([k,g])=>({k,email:typeof g.email==='string'?g.email:k.replace(/,/g,'.'),plan:String(g.plan||''),until:+g.until||0})).sort((a,b)=>b.until-a.until);render()});else{unsub('grants');GRANTS=[]}}
- else{for(const k of ['limits','grant','players','next','kodi','grants'])unsub(k);A.players=[]}
+ else{for(const k of ['limits','grant','players','next','kodi','grants','users','allgames'])unsub(k);A.players=[]}
  if(solo&&uid&&GID){ls.set('bingo2.lastgid',GID);if(!subs.me)sub('me',gref('players/'+uid),s=>{me=cleanP(uid,s.val());meLoaded=true;render()})}
  if(solo&&!GID){meLoaded=true}
  view()}
