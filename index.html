@@ -346,6 +346,7 @@ body.show .foot, body.solo .foot {
   <h2>Stýrðu þínu eigin bingói</h2>
   <p class="mut" style="margin:0" id="lTxt">Skráðu þig inn með Google til að stýra bingói. Prufa fyrir allt að 5 spilara er ókeypis. Spilarar þurfa engan aðgang, þeir skanna bara QR-kóða.</p>
   <button class="btn pri" id="signIn">Skrá inn með Google</button>
+  <p class="mut" style="margin:0;font-size:14px">Með því að skrá þig inn staðfestir þú að hafa kynnt þér <button type="button" class="pvl" data-pv style="padding:0">persónuverndarstefnuna</button>.</p>
   <p class="mut" style="margin:0" id="lErr"></p>
   <p class="mut" style="margin:0;font-size:14px">Ertu spilari? Skannaðu QR-kóðann á skjánum í salnum.</p>
 </div></div></main>
@@ -1950,6 +1951,7 @@ td.n {
     <label style="display:grid;gap:6px;font-weight:700">Nafn eða gælunafn<input class="inp" id="regName" maxlength="40" autocomplete="nickname" required></label>
     <div style="display:grid;gap:6px"><span style="font-weight:700">Hve mörg spjöld?</span><div class="seg" id="regCnt"></div></div>
     <button class="btn pri" id="regBtn">Sækja spjöld</button>
+    <p class="mut" style="margin:0;font-size:13px">Nafnið sést hjá stjórnanda leiksins og getur birst á skjánum í salnum. Gælunafn dugar. <button type="button" class="pvl" data-pv>Persónuvernd</button></p>
     <p class="mut" style="margin:0" id="regMsg"></p>
   </form>
   <div class="empty hide" id="pScan"><h2>Skannaðu QR-kóðann</h2><p class="mut" style="margin:0;max-width:36ch" id="pScanTxt">Til að fá bingóspjald skannarðu QR-kóðann sem er á skjánum í salnum með myndavélinni í símanum.</p></div>
@@ -1961,10 +1963,10 @@ td.n {
     <div id="pManual" class="setup" style="margin:0"><h2>Mín spjöld</h2>
     <form id="pForm" class="setup" style="margin:0"><div class="five" id="five"></div><button class="btn pri">Vista spjöld</button></form></div>
   </div></section>
-  <div class="pfoot"><button class="lnk" id="pClear" type="button">Hreinsa merkingar</button><span class="copy">© davidscheving@gmail.com</span></div>
+  <div class="pfoot"><button class="lnk" id="pClear" type="button">Hreinsa merkingar</button><span class="copy">© davidscheving@gmail.com · <button type="button" class="pvl" data-pv>Persónuvernd</button></span></div>
 </main>
 
-<footer class="foot">© davidscheving@gmail.com</footer>
+<footer class="foot">© davidscheving@gmail.com · <button type="button" class="pvl" data-pv>Persónuvernd</button></footer>
 
 <style>.ov {
   z-index: 30;
@@ -1986,6 +1988,81 @@ td.n {
   max-width: 420px;
   padding: 24px;
   display: grid;
+}
+</style>
+<div class="ov hide" id="ovPv"><div class="dlg pvdlg" role="dialog" aria-labelledby="pvH">
+<h2 id="pvH">Persónuverndarstefna</h2>
+<p class="mut"><em>Síðast uppfært 28. desember 2026</em></p>
+<p>Bingó geymir eins litlar persónuupplýsingar og hægt er. Upplýsingarnar eru aldrei seldar eða notaðar í auglýsingaskyni.</p>
+<h3>Ábyrgðaraðili</h3>
+<p>Davíð Scheving, netfang <a href="mailto:davidscheving@gmail.com">davidscheving@gmail.com</a>.</p>
+<h3>Hvaða upplýsingar eru geymdar</h3>
+<ul>
+<li><strong>Stjórnendur:</strong> nafn og netfang frá Google, notandaauðkenni, hvenær þú skráðir þig fyrst og síðast inn, og hvaða aðgang þú hefur. Þetta er notað til að skrá þig inn og halda utan um leikinn þinn.</li>
+<li><strong>Spilarar:</strong> nafnið eða gælunafnið sem þú slærð inn, spjaldanúmerin þín og nafnlaust auðkenni símans. Nafnið sést hjá stjórnanda leiksins og getur birst á skjánum í salnum. Spilarar þurfa hvorki að gefa upp netfang né fullt nafn. Gælunafn dugar.</li>
+<li><strong>Skjáir:</strong> sjónvarp eða skjár sem er tengdur með kóða fær nafnlaust auðkenni. Engar persónuupplýsingar eru skráðar um hann.</li>
+<li><strong>Merkingar á spjöldum</strong> eru eingöngu geymdar í þínum síma og aldrei sendar annað.</li>
+</ul>
+<h3>Hverjir vinna upplýsingarnar</h3>
+<ul>
+<li><strong>Google Firebase:</strong> gagnagrunnur og innskráning. Gagnagrunnurinn er í Belgíu.</li>
+<li><strong>GitHub Pages:</strong> hýsir vefsíðuna og skráir IP-tölur gesta í öryggisskyni.</li>
+<li><strong>Google Fonts:</strong> letrið á síðunni er sótt frá Google, sem fær IP-tölu þína.</li>
+</ul>
+<p>Þessir aðilar geta unnið upplýsingar utan Evrópska efnahagssvæðisins, til dæmis í Bandaríkjunum. Það er gert á grundvelli staðlaðra samningsskilmála eða annarra heimilda sem persónuverndarlöggjöfin viðurkennir.</p>
+<h3>Hve lengi upplýsingarnar eru geymdar</h3>
+<ul>
+<li><strong>Spilarar:</strong> nöfnum og spjöldum er eytt þegar stjórnandi byrjar nýtt kvöld eða eyðir spilaranum, og í síðasta lagi 12 mánuðum eftir síðustu notkun leiksins.</li>
+<li><strong>Stjórnendur:</strong> upplýsingar eru geymdar meðan aðgangurinn er í notkun og eytt 12 mánuðum eftir síðustu innskráningu, eða fyrr ef þú biður um það.</li>
+</ul>
+<h3>Vafrakökur og geymsla í vafra</h3>
+<p>Bingó notar engar vafrakökur til að fylgjast með þér eða í auglýsingaskyni. Síðan geymir innskráninguna, spjöldin þín og merkingar í vafranum svo þú haldir þeim þegar síðan er endurhlaðin.</p>
+<h3>Réttindi þín</h3>
+<p>Þú átt rétt á að fá að vita hvaða upplýsingar um þig eru geymdar, fá þær leiðréttar eða eytt, andmæla vinnslu og fá þær afhentar. Sendu beiðni á <a href="mailto:davidscheving@gmail.com">davidscheving@gmail.com</a> og henni verður svarað innan mánaðar.</p>
+<p>Þú getur líka kvartað til <a href="https://www.personuvernd.is" target="_blank" rel="noopener">Persónuverndar</a>, Laugavegi 166, 105 Reykjavík.</p>
+<h3>Öryggi</h3>
+<p>Öll samskipti við síðuna eru dulkóðuð (HTTPS). Aðgangsreglur í gagnagrunninum tryggja að stjórnandi sér aðeins sinn eigin leik og að spilari sér aðeins sína eigin skráningu.</p>
+<h3>Breytingar</h3>
+<p>Ef stefnunni er breytt verður ný útgáfa birt hér með nýrri dagsetningu.</p>
+<div class="row"><button class="btn pri" type="button" id="pvClose">Loka</button></div>
+</div></div>
+<style>.pvdlg {
+  text-align: left;
+  max-width: 680px;
+  max-height: 86vh;
+  line-height: 1.5;
+  overflow: auto;
+}
+
+.pvdlg h3 {
+  margin-top: 6px;
+  font-size: 18px;
+}
+
+.pvdlg p, .pvdlg ul {
+  margin: 0;
+}
+
+.pvdlg ul {
+  gap: 6px;
+  padding-left: 20px;
+  display: grid;
+}
+
+.pvdlg a {
+  color: var(--B);
+}
+
+.pvl {
+  color: var(--mut);
+  text-underline-offset: 3px;
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0 4px;
+  text-decoration: underline;
 }
 </style>
 <div class="ov hide" id="ovPair"><form class="dlg" id="pairForm"><h2>Tengja skjá</h2>
@@ -5141,6 +5218,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("#ovPair").classList.remove("hide");
     $("#pairInp").focus();
   };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-pv]");
+    if (b) {
+      e.preventDefault();
+      $("#ovPv").classList.remove("hide");
+      $("#ovPv .dlg").scrollTop = 0;
+    }
+  });
+  $("#pvClose").onclick = () => $("#ovPv").classList.add("hide");
+  $("#ovPv").onclick = (e) => {
+    if (e.target.id === "ovPv") $("#ovPv").classList.add("hide");
+  };
+  if (location.hash === "#personuvernd") setTimeout(() => $("#ovPv").classList.remove("hide"), 0);
   $("#pairClose").onclick = () => $("#ovPair").classList.add("hide");
   async function ensureTok() {
     if (TOK) return TOK;
