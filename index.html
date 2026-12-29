@@ -5211,11 +5211,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       localStorage.removeItem("bingo2.screen");
     } catch (e) {
     }
-    PAIRCODE = "";
-    location.hash = "skjar";
+    location.replace("../tv/");
   };
   $("#cPair").onclick = () => {
-    $("#pairUrl").textContent = location.host + location.pathname + "#skjar";
+    $("#pairUrl").textContent = location.host + "/tv";
     $("#pairMsg").textContent = "";
     $("#pairInp").value = "";
     $("#ovPair").classList.remove("hide");
@@ -5610,6 +5609,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         location.hash = "skjar-" + sv.gid + "-" + sv.tok;
         return;
       }
+      location.replace("../tv/");
+      return;
     }
     const em = u && !u.isAnonymous && u.emailVerified && u.email ? u.email.toLowerCase() : "";
     ME = em;
@@ -5643,6 +5644,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     uid = u ? u.uid : null;
     isAdmin = !solo && !vw && !pr && !!em;
     if (vw) sub2("pub", gref("pub/" + si.tok), (s) => {
+      if (!s.exists()) {
+        try {
+          localStorage.removeItem("bingo2.screen");
+        } catch (e) {
+        }
+        location.replace("../tv/");
+        return;
+      }
       const v = s.val() || {};
       KODI = typeof v.k === "string" ? v.k : "";
       A.players = arr(v.p).map((p, i) => cleanP2("p" + i, p)).filter(Boolean);
